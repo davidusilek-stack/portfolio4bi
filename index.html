@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Perfil do Davi — Rascunho</title>
+
+  
+  <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#f6f5fb;        
+      --ink:#0b2160;      
+      --accent:#193b8f;    
+      --fill:#e8e6ff;      
+      --purple:#6b2fa3;    
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background: linear-gradient(180deg,#fff,#f3f2ff);
+      font-family: "Patrick Hand", "Segoe UI", Tahoma, sans-serif;
+      color:var(--ink);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      padding:30px;
+      display:flex;
+      justify-content:center;
+    }
+
+    
+    .paper{
+      width:900px;
+      max-width:95%;
+      background:var(--bg);
+      border-radius:12px;
+      padding:26px;
+      box-shadow: 0 10px 30px rgba(18,18,30,0.12);
+      border: 6px solid rgba(10,10,30,0.03);
+      position:relative;
+      overflow:visible;
+    }
+
+    
+    .topbar{
+      height:48px;
+      background: linear-gradient(90deg,#2447a6 0%, #2b2a8f 60%);
+      border-radius:8px;
+      margin-bottom:18px;
+      display:flex;
+      align-items:center;
+      padding:6px 12px;
+      position:relative;
+      box-shadow: 0 4px 0 rgba(0,0,0,0.06);
+      border:6px solid var(--accent);
+    }
+    .topbar .title{
+      font-size:20px;
+      color:#fff;
+      padding:4px 12px;
+      border-radius:6px;
+      background: rgba(0,0,0,0.08);
+      box-shadow: inset 0 -6px 10px rgba(0,0,0,0.06);
+    }
+
+    
+    .sketch {
+      background: var(--fill);
+      border-radius:12px;
+      padding:14px;
+      margin-bottom:18px;
+      position:relative;
+      border:6px solid var(--accent);
+      box-shadow: 6px 6px 0 rgba(0,0,0,0.06);
+    }
+
+    
+    .sketch:before,
+    .sketch:after{
+      content:"";
+      position:absolute;
+      pointer-events:none;
+      border-radius:8px;
+      opacity:0.9;
+    }
+    .sketch:before{
+      left:-8px; top: -8px;
+      width:30px;height:8px;
+      background: repeating-linear-gradient(90deg, rgba(255,255,255,0.06), rgba(255,255,255,0.06) 4px, transparent 4px, transparent 8px);
+      transform: rotate(-6deg);
+    }
+    .sketch:after{
+      right:-10px; bottom:-10px;
+      width:24px;height:10px;
+      background: repeating-linear-gradient(45deg, rgba(0,0,0,0.03), rgba(0,0,0,0.03) 4px, transparent 4px, transparent 8px);
+      transform: rotate(10deg);
+    }
+
+    
+    .intro{
+      display:flex;
+      gap:18px;
+      align-items:center;
+    }
+    .intro .text{
+      flex:1;
+    }
+    .intro h1{
+      font-size:26px;
+      margin-bottom:6px;
+      line-height:1;
+    }
+    .intro p{
+      margin-top:6px;
+      font-size:18px;
+    }
+    .avatar{
+      width:120px;
+      height:120px;
+      border-radius:100%;
+      overflow:hidden;
+      border:6px solid var(--accent);
+      background-color:linear-gradient(180deg,#10468d,#7ea9ff);
+      color: #193b8f;
+      box-shadow: 0 6px 0 rgba(0,0,0,0.06);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      flex-shrink:0;
+    }
+    .avatar img{width:100%;height:100%;object-fit:cover; display:block;}
+
+    .about{
+      display:flex;
+      gap:18px;
+      align-items:center;
+    }
+    .about .about-img{
+      width:180px;height:120px;border-radius:10px;overflow:hidden;border:6px solid var(--accent);
+      background:linear-gradient(180deg,#cfe7ff,#b6d2ff);
+      flex-shrink:0;
+    }
+    .about p{
+      font-size:18px;
+      line-height:1.4;
+      white-space:pre-line;
+    }
+
+    
+    .services{
+      padding:14px;
+      display:flex;
+      justify-content:space-between;
+      gap:12px;
+      align-items:center;
+    }
+    .services .left, .services .right{
+      flex:1;
+    }
+    .service-list{
+      list-style:none;
+      padding-left:8px;
+      font-size:18px;
+    }
+    .service-list li{
+      border-bottom:2px dashed rgba(10,20,70,0.12);
+      padding:8px 2px;
+    }
+
+    
+    .contact {
+      margin-top:12px;
+      border-radius:28px;
+      padding:20px;
+      text-align:center;
+      border:10px solid var(--accent);
+      background: linear-gradient(180deg,#eef0ff,#e6e3ff);
+      box-shadow: 8px 8px 0 rgba(0,0,0,0.06);
+    }
+    .contact h3{font-size:20px;margin-bottom:8px}
+    .contact p{font-size:18px;margin-bottom:14px}
+    .btn-scribble{
+      display:inline-block;
+      padding:14px 14px;
+      border-radius:14px;
+      background-color:#e8e6ff;
+      font-weight:bold;
+      width: 210px;
+      position:relative;
+      cursor:pointer;
+      box-shadow: 0 6px 0 var(--purple)
+    }
+.btn-scribble:hover{
+transform: scale(1.1);
+background-color:#7ea9ff
+}
+    .btn-scribble:before{
+      content:"";
+      position:absolute;
+      left:-10px; right:-10px; top:-10px; bottom:-10px;
+      border-radius:18px;
+      border:6px solid var(--accent);
+      z-index:-1;
+      transform: rotate(-2deg);
+      box-shadow: 6px 6px 0 rgba(0,0,0,0.06);
+    }
+
+    
+    .paper:after{
+      content:"";
+      position:absolute;
+      left:22px; right:22px; top:120px; bottom:22px;
+      background-image: linear-gradient(rgba(10,10,40,0.02) 1px, transparent 1px);
+      background-size: 100% 28px;
+      pointer-events:none;
+      z-index:0;
+    }
+
+
+    
+    @media (max-width:760px){
+      .intro, .about{flex-direction:column; align-items:center; text-align:center}
+      .about .about-img{width:100%;height:160px}
+      .avatar{width:110px;height:110px}
+      .services{flex-direction:column; align-items:flex-start}
+      .paper:after{top:160px}
+    }
+  </style>
+</head>
+<body>
+  <div class="paper" role="main">
+
+    
+    <div class="topbar" aria-hidden="false">
+      <div class="title">D. Dusilek</div>
+    </div>
+
+    
+    <section class="sketch intro" aria-label="Apresentação">
+      <div class="text">
+        <h1>OI</h1>
+        <h1>Sou Davi Dusilek</h1>
+        <p>sou estudante do 1º ano do IAP</p>
+      </div>
+
+      <div class="avatar" aria-hidden="false">
+
+        <img src="davi foto.jpg"  />
+      </div>
+    </section>
+
+
+    <section class="sketch about" aria-label="Sobre mim">
+      <div class="about-img">
+        
+        <img src="jogos.jpg" alt="foto sobre mim" style="width:100%;height:100%;object-fit:cover" />
+      </div>
+
+      <div class="text">
+        <h2>Sobre mim</h2>
+        <p>Sou estudante de TI do 1º ano no IAP, fico no internato, mas moro em Curitiba. Gosto muito de computação, mas também curto muito jogar futebol.</p>
+        
+      </div>
+    </section>
+
+    
+    <section class="sketch services" aria-label="Serviços">
+      <div class="left">
+        <h3>Services</h3>
+        <ul class="service-list">
+          <li>CSS - 40%</li>
+          <li>HTML - 45%</li>
+          <li>Java - 35%</li>
+        </ul>
+      </div>
+
+      <div class="right">
+        <h3>&nbsp;</h3>
+        <ul class="service-list">
+          <li>Inglês  -  20%</li>
+          <li>Espanhol - 30%</li>
+          <li>portugues - 80%</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="contact" aria-label="Contato">
+      <h3>Davi Ribeiro Dusilek</h3>
+      <p>gostou entre em contato</p>
+      </style>
+      <button class="btn-scribble" onclick="alert('Abra seu e-mail ou adicione link de contato aqui!')">Contact Me</button>
+    </section>
+
+  </div>
+</body>
+</html>
